@@ -1,0 +1,27 @@
+{
+  "name": "sketch-to-image-ai",
+  "version": "1.0.0",
+  "description": "AI-powered Sketch to Image Prompt Generator — Final Year Project",
+  "scripts": {
+    "start": "node start.js",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "concurrently": "^9.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "open": "^10.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "lucide-react": "^0.383.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^8.0.11"
+  },
+  "type": "module"
+}

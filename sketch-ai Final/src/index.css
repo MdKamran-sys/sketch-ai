@@ -1,0 +1,96 @@
+/* SketchAI — Dark Brutalist Design System */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #080808;
+  --bg-1:     #111111;
+  --bg-2:     #1a1a1a;
+  --bg-3:     #222222;
+  --border:   #2a2a2a;
+  --border-2: #333333;
+  --text:     #f0f0f0;
+  --text-2:   #999999;
+  --text-3:   #555555;
+  --lime:     #c8ff00;
+  --lime-dim: rgba(200,255,0,0.12);
+  --orange:   #ff6b1a;
+  --red:      #ff3333;
+  --blue:     #1af0ff;
+
+  --mono: 'Space Mono', monospace;
+  --display: 'Unbounded', sans-serif;
+
+  --r: 2px;
+  --r-md: 4px;
+  --r-lg: 8px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--mono);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Scanline overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+button { font-family: var(--mono); cursor: pointer; border: none; outline: none; }
+input, textarea { font-family: var(--mono); }
+
+input:focus, textarea:focus { outline: 1px solid var(--lime); }
+button:focus-visible { outline: 1px solid var(--lime); }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-1); }
+::-webkit-scrollbar-thumb { background: var(--border-2); }
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes glitch {
+  0%,100% { text-shadow: none; }
+  25% { text-shadow: -2px 0 var(--lime), 2px 0 var(--orange); }
+  75% { text-shadow: 2px 0 var(--blue), -2px 0 var(--lime); }
+}
+@keyframes scanIn {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0% 0); }
+}
+@keyframes pulse-lime {
+  0%,100% { box-shadow: 0 0 0 0 rgba(200,255,0,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(200,255,0,0); }
+}
+
+.fade-in { animation: fadeIn 0.4s ease both; }
+
+/* ── Utility ─────────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border: 1px solid var(--border-2);
+  color: var(--text-2);
+  text-transform: uppercase;
+}
